@@ -60,7 +60,7 @@ export function Pagination({
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage <= 1}
           aria-label="Previous page"
-          className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-[#CFCCC2] bg-white px-3 py-1.5 text-xs font-semibold text-[#0F1E36] transition-colors hover:bg-[#F3F2EE] disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-[36px]"
+          className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-[#CFCCC2] bg-white px-3 py-1.5 text-xs font-semibold text-[#0F1E36] transition-colors hover:bg-[#F3F2EE] disabled:cursor-not-allowed disabled:opacity-45 lg:min-h-[36px]"
         >
           <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           <span>Previous</span>
@@ -83,7 +83,7 @@ export function Pagination({
                 onClick={() => onPageChange(item)}
                 aria-label={`Page ${item}`}
                 aria-current={item === currentPage ? "page" : undefined}
-                className={`inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg border px-2.5 text-xs font-semibold tabular-nums transition-colors ${
+                className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border px-2.5 text-xs font-semibold tabular-nums transition-colors lg:min-h-[36px] lg:min-w-[36px] ${
                   item === currentPage
                     ? "border-[#047857] bg-[#047857] text-white"
                     : "border-[#E5E3DC] bg-white text-[#3F4E63] hover:bg-[#F3F2EE]"
@@ -100,7 +100,7 @@ export function Pagination({
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage >= totalPages}
           aria-label="Next page"
-          className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-[#CFCCC2] bg-white px-3 py-1.5 text-xs font-semibold text-[#0F1E36] transition-colors hover:bg-[#F3F2EE] disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-[36px]"
+          className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-[#CFCCC2] bg-white px-3 py-1.5 text-xs font-semibold text-[#0F1E36] transition-colors hover:bg-[#F3F2EE] disabled:cursor-not-allowed disabled:opacity-45 lg:min-h-[36px]"
         >
           <span>Next</span>
           <ChevronRight className="h-4 w-4" aria-hidden="true" />

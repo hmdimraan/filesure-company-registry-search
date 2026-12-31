@@ -140,13 +140,14 @@ This guide accompanies [DEMO_VIDEO_PLAN.md](DEMO_VIDEO_PLAN.md). Use it as talki
 
 ---
 
-## 12. AI Usage & Developer Review (`6:25–6:45`, ~20s)
-- **On Screen:** Open `docs/AI_DEVELOPMENT_PROCESS.md` or `ai-chats/INDEX.md` on GitHub.
+## 12. AI Usage, Real AI Mistake & Developer Review (`6:25–6:45`, ~20s)
+- **On Screen:** Open `docs/AI_DEVELOPMENT_PROCESS.md` or `ai-chats/05-phase-4-browser-qa.md` on GitHub.
 - **Talking Points:**
   - Developed through strict phase gates (`Phases 0–6`)—dataset audit first, then data pipeline, domain logic, UI, browser QA, and deployment.
-  - Developer verified CSV SHA-256 integrity, reviewed outputs at every gate, and ran real-browser checks rather than trusting generated code blindly.
+  - **Genuine example of something the AI got wrong & how I caught it:** In Phase 3, the AI set the desktop table breakpoint to `md:` (`768px`) and left `"Exported (6)"` active on the disabled `Export CSV` button for 2.4 seconds even after filters reduced results to `0`. Automated jsdom tests missed both issues—real headless Chrome screenshots in Phase 4 (`03-tablet-768x1024.png` and `07-desktop-zero-result-conflict.png`) exposed the clipped `Paid-up Capital` column and stale `"Exported (6)"` text, so I directed fixes and added a regression test.
+  - (Secondary example from Phase 2: AI initially wrote a test assuming `5` matches for `Devgiri Chemicals Private Limited`, when the search engine rightly surfaced `6` because `Lotusfield Chemicals (India) Limited` matched on `old_name: "Devgiri Chemicals Limited"`.)
 - **Natural Example Sentences:**
-  - *"I used AI in a phased workflow—starting with a read-only dataset audit before writing any code, reviewing each layer against real tests, and verifying the built app in Chrome before pushing to GitHub and Vercel."*
+  - *"I used AI in gated phases, and didn't trust passing unit tests alone. In Phase 4, inspecting real Chrome screenshots at 768px caught that the table clipped Paid-up Capital, and another screenshot showed the Export button still saying 'Exported (6)' when zero results were visible—so we fixed both and added regression tests."*
 - **What Not to Claim:** Do not claim AI worked autonomously without review or invent assessment scores.
 
 ---

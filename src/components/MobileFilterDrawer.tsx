@@ -30,6 +30,7 @@ export function MobileFilterDrawer({
   onToggleStatus,
   onClearFilters,
 }: MobileFilterDrawerProps) {
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
@@ -38,18 +39,42 @@ export function MobileFilterDrawer({
       return;
     }
     previousFocusRef.current = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     closeButtonRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
         onClose();
+        return;
+      }
+
+      if (event.key === "Tab" && dialogRef.current) {
+        const focusables = [
+          ...dialogRef.current.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), input:not([disabled]), select:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+          ),
+        ];
+        if (focusables.length === 0) {
+          return;
+        }
+        const first = focusables[0]!;
+        const last = focusables[focusables.length - 1]!;
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = prevOverflow;
       previousFocusRef.current?.focus?.();
     };
   }, [open, onClose]);
@@ -71,7 +96,10 @@ export function MobileFilterDrawer({
         onClick={onClose}
       />
 
-      <div className="relative z-10 flex h-full w-full max-w-sm flex-col bg-white shadow-xl">
+      <div
+        ref={dialogRef}
+        className="relative z-10 flex h-full w-full max-w-sm flex-col bg-white shadow-xl"
+      >
         <div className="flex items-center justify-between border-b border-[#E5E3DC] px-4 py-3.5">
           <h2 className="text-base font-semibold text-[#0F1E36]">
             Filter Companies

@@ -387,4 +387,34 @@ describe("FileSure Company Search UI integration", () => {
       "Showing 1–25 of 600 companies",
     );
   });
+
+  it("manages mobile filter drawer open, focus, Escape close, and filter application", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const trigger = screen.getByRole("button", { name: /^Filters/i });
+    await user.click(trigger);
+
+    const dialog = screen.getByRole("dialog", {
+      name: /Filter registry companies/i,
+    });
+    expect(dialog).toBeInTheDocument();
+    expect(
+      within(dialog).getByRole("button", { name: /Close filters drawer/i }),
+    ).toHaveFocus();
+
+    await user.click(within(dialog).getByLabelText(/^Delhi/i));
+    expect(
+      within(dialog).getByRole("button", { name: /Show 70 results/i }),
+    ).toBeInTheDocument();
+
+    await user.keyboard("{Escape}");
+    expect(
+      screen.queryByRole("dialog", { name: /Filter registry companies/i }),
+    ).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+    expect(screen.getByTestId("results-summary")).toHaveTextContent(
+      "Showing 1–25 of 70 companies",
+    );
+  });
 });

@@ -3,6 +3,8 @@ import type { MatchType } from "../types/company";
 
 const MAX_FUZZY_TOKEN_LENGTH = 64;
 const MAX_UNIQUE_QUERY_TOKENS = 12;
+const SHARED_DP_STRIDE = MAX_FUZZY_TOKEN_LENGTH + 1;
+const SHARED_DP_BUFFER = new Int32Array(SHARED_DP_STRIDE * SHARED_DP_STRIDE);
 
 export interface TokenMatchResult {
   score: number;
@@ -51,7 +53,7 @@ export function damerauLevenshteinBounded(
   }
 
   const cols = n + 1;
-  const dp = new Int32Array((m + 1) * cols);
+  const dp = SHARED_DP_BUFFER;
 
   for (let i = 0; i <= m; i++) {
     dp[i * cols] = i;
@@ -388,7 +390,13 @@ export function matchTokenizedName(
  */
 export function matchCin(rawQuery: string, companyNumber: string): CinMatchResult | null {
   const q = normalizeCin(rawQuery);
-  if (q.length < 3) {
+  if (q.length < 3 || q.length > 23) {
+    return null;
+  }
+
+  const hasDigit = /\d/.test(q);
+  // Long non-numeric text (e.g., multi-word company names) cannot match a CIN fragment or prefix
+  if (!hasDigit && q.length > 5) {
     return null;
   }
 

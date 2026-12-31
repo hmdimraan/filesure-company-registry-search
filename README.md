@@ -86,7 +86,7 @@ Available scripts:
 | `npm run dev` | Runs data preparation and starts the Vite dev server |
 | `npm run build` | Runs data preparation and builds production bundle in `dist/` |
 | `npm run preview` | Serves the production build locally for inspection |
-| `npm test` | Runs all 6 Vitest test suites (`64` tests) |
+| `npm test` | Runs all 6 Vitest test suites (`65` tests) |
 | `npm run test:watch` | Runs Vitest in watch mode |
 | `npm run typecheck` | Runs strict TypeScript type checking (`tsc --noEmit`) |
 
@@ -94,13 +94,13 @@ Available scripts:
 
 ## Testing & Verification Results
 
-All automated suites pass (`6` test files, `64` tests):
+All automated suites pass (`6` test files, `65` tests):
 - `src/__tests__/dataset.test.ts` (`9` tests): CSV-to-JSON parity, 600 unique CINs, 424 unique names, 90 `old_name` rows, 132 duplicate groups, and INR/date formatters.
 - `src/__tests__/normalize.test.ts` (`9` tests): Text normalization, `Pvt Ltd`/`Private Limited` equivalence, `(India)`/`India` equivalence, and CIN string normalization.
 - `src/__tests__/fuzzy.test.ts` (`10` tests): Bounded Damerau-Levenshtein transpositions, edit-distance scaling, short-token noise prevention, and CIN matching.
 - `src/__tests__/search.test.ts` (`16` tests): Exhaustive 424-name and 90-old-name searches, 30 cross-name collision ranking checks, 8 `(name, state, status)` collisions, facets, sorting, and zero-result diagnostics.
 - `src/__tests__/csv.test.ts` (`6` tests): Exact 7-column RFC 4180 serialization, duplicate-name preservation, and formula-injection neutralization.
-- `src/__tests__/App.test.tsx` (`14` tests): End-to-end UI, search, filters, URL state, Back/Forward, pagination, CSV export, copy CIN, and keyboard accessibility.
+- `src/__tests__/App.test.tsx` (`15` tests): End-to-end UI, search, filters, URL state, Back/Forward, pagination, CSV export, copy CIN, mobile drawer focus/close, and keyboard accessibility.
 
 ---
 

@@ -107,6 +107,19 @@ export function EmptyState({
             </span>
             . Did you mean one of these companies from the dataset?
           </p>
+          {diagnostic.hasActiveFilters && (
+            <p className="text-xs text-[#556377]">
+              Active state/status filters are currently applied. You can also{" "}
+              <button
+                type="button"
+                onClick={onClearFilters}
+                className="font-semibold text-[#047857] underline hover:text-[#065F46]"
+              >
+                clear filters
+              </button>{" "}
+              to search all records.
+            </p>
+          )}
           <div className="flex flex-wrap items-center justify-center gap-2">
             {diagnostic.suggestions.map((suggestion) => (
               <button
@@ -153,7 +166,7 @@ export function EmptyState({
                 key={sample.query}
                 type="button"
                 onClick={() => onSelectQuery(sample.query)}
-                className="inline-flex min-h-[36px] items-center rounded-full border border-[#E5E3DC] bg-[#FAF9F6] px-3 py-1 text-xs font-medium text-[#0F1E36] hover:border-[#047857]/40 hover:bg-[#ECFDF5]"
+                className="inline-flex min-h-[40px] items-center rounded-full border border-[#E5E3DC] bg-[#FAF9F6] px-3 py-1 text-xs font-medium text-[#0F1E36] hover:border-[#047857]/40 hover:bg-[#ECFDF5] lg:min-h-[36px]"
               >
                 {sample.label}
               </button>

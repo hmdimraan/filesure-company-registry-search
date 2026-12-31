@@ -128,6 +128,7 @@ describe("matchCin", () => {
   it("supports exact, prefix, meaningful fragment, and bounded CIN-like typos", () => {
     expect(matchCin("U63241UP2023PTC100000", sampleCin)?.matchType).toBe("exact");
     expect(matchCin("u63241up", sampleCin)?.matchType).toBe("prefix");
+    expect(matchCin("U63241-UP-2023", sampleCin)?.matchType).toBe("prefix");
     expect(matchCin("100000", sampleCin)?.matchType).toBe("fragment");
     expect(matchCin("UP2023", sampleCin)?.matchType).toBe("fragment");
 
@@ -136,10 +137,11 @@ describe("matchCin", () => {
     expect(oneTypo?.editDistance).toBe(1);
   });
 
-  it("rejects arbitrary short numeric or 1-2 character CIN queries", () => {
+  it("rejects arbitrary short numeric, long non-CIN text, or 1-2 character queries", () => {
     expect(matchCin("U", sampleCin)).toBeNull();
     expect(matchCin("U6", sampleCin)).toBeNull();
     expect(matchCin("10", sampleCin)).toBeNull();
     expect(matchCin("100", sampleCin)).toBeNull();
+    expect(matchCin("Devgiri Chemicals Private Limited", sampleCin)).toBeNull();
   });
 });

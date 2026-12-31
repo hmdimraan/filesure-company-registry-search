@@ -22,9 +22,10 @@
   - Original `companies.csv` preserved byte-for-byte (`SHA-256: FAD7D590EC092E0FD3C67A2CD499B39F7E7A84906CFC5357FDE6277B1A572E09`).
 - **Automated Verification:**
   - `npm run prepare:data`: Exit `0` (`600` records validated).
-  - `npm test`: `6` test files passed, `64` tests passed (`dataset.test.ts` `9`, `normalize.test.ts` `9`, `fuzzy.test.ts` `10`, `search.test.ts` `16`, `csv.test.ts` `6`, `App.test.tsx` `14`).
+  - `npm test`: `6` test files passed, `65` tests passed (`dataset.test.ts` `9`, `normalize.test.ts` `9`, `fuzzy.test.ts` `10`, `search.test.ts` `16`, `csv.test.ts` `6`, `App.test.tsx` `15`).
   - `npm run typecheck`: Exit `0` (`tsc --noEmit`).
   - `npm run build`: Exit `0` (`vite build`).
+  - `npm audit`: `0` vulnerabilities in production runtime dependencies (`react`, `react-dom`, `lucide-react`); `5` advisories in dev-only test tooling (`vitest`, `@vitest/mocker`, `tinypool`, `jsdom`, `parse5`).
 - **Real-Browser QA & Live Production Verification:**
   - Verified in headless Google Chrome across `6` viewports (`1440x900`, `1280x800`, `1024x768`, `768x1024`, `375x812`, `390x844`) with `0` horizontal overflow, `0` console errors/warnings, `0` page exceptions, and `0` failed/4xx+ network requests against `https://filesure-company-search-jade.vercel.app/`.
   - Confirmed 4 real-browser defects found in Phase 4 were fixed and regression-tested (tablet/small-desktop table clipping, stale `Exported (N)` button state, `/favicon.ico` 404, mobile drawer header duplication & touch target height).
