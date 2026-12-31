@@ -112,6 +112,7 @@ filesure-company-search/
 ├── ai-chats/                      # Genuine Antigravity session exports & index
 ├── docs/
 │   ├── AI_DEVELOPMENT_PROCESS.md  # Phase-gated AI engineering workflow
+│   ├── AI_STEERING_EVIDENCE.md    # Evidence matrix & strict defect/steering log
 │   ├── DEMO_VIDEO_PLAN.md         # 7-minute interview walkthrough guide
 │   └── screenshots/               # Selected genuine Chrome QA screenshots
 ├── scripts/prepare-data.mjs       # Build-time CSV validation & JSON generator
@@ -139,6 +140,7 @@ filesure-company-search/
 ## AI Development Evidence & Demo Preparation
 
 - **AI Development Process:** [docs/AI_DEVELOPMENT_PROCESS.md](docs/AI_DEVELOPMENT_PROCESS.md)
+- **AI Steering Evidence & Defect Log:** [docs/AI_STEERING_EVIDENCE.md](docs/AI_STEERING_EVIDENCE.md)
 - **Genuine AI Conversation Transcripts:** [ai-chats/INDEX.md](ai-chats/INDEX.md) (verbatim exports from Antigravity session `a3d63804-3839-4817-90a2-5eda951ba244`; external share links pending manual generation in Antigravity UI)
 - **Demo Video Walkthrough Guide:** [docs/DEMO_VIDEO_PLAN.md](docs/DEMO_VIDEO_PLAN.md) (7-minute recording guide; video recording/upload pending)
 

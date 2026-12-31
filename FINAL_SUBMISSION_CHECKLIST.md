@@ -8,7 +8,7 @@
 | Public GitHub Repository | **Complete & Verified** | https://github.com/hmdimraan/filesure-company-registry-search |
 | Root Documentation (`README.md`) | **Complete & Verified** | https://github.com/hmdimraan/filesure-company-registry-search/blob/main/README.md |
 | Genuine AI Conversation Exports (`6` phase files + index) | **Complete & Verified** | `ai-chats/INDEX.md` (`ai-chats/01-...` to `06-...`) |
-| AI Development Process Documentation | **Complete & Verified** | `docs/AI_DEVELOPMENT_PROCESS.md` |
+| AI Development & Steering Evidence | **Complete & Verified** | `docs/AI_DEVELOPMENT_PROCESS.md`, `docs/AI_STEERING_EVIDENCE.md` |
 | Demo Video Planning & Speaking Guides | **Complete & Verified** | `docs/DEMO_VIDEO_PLAN.md`, `docs/DEMO_VIDEO_SPEAKING_GUIDE.md`, `docs/DEMO_RECORDING_CHECKLIST.md` |
 | AI Conversation Share Link | **Pending Manual Action / Unsupported Programmatically** | Antigravity's `ConversationService` has no share-link generator; see note below |
 | 5–10 Min Interview-Style Demo Video | **Pending Manual Action** | To be recorded & uploaded personally by the developer |

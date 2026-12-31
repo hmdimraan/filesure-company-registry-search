@@ -132,23 +132,24 @@ This guide accompanies [DEMO_VIDEO_PLAN.md](DEMO_VIDEO_PLAN.md). Use it as talki
 - **Talking Points:**
   - Zero-backend architecture: 600 records (~61 KB CSV) validated at build time into typed JSON for instant client-side search.
   - Pure TypeScript search/CSV modules separated from React UI and URL state.
-  - `64` passing Vitest unit + integration tests across `6` files, plus real headless Chrome QA across `6` viewports that caught and fixed tablet table clipping and a stale export button label.
+  - `65` passing Vitest unit + integration tests across `6` files, plus real headless Chrome QA across `6` viewports that caught and fixed tablet table clipping and a stale export button label.
 - **Natural Example Sentences:**
   - *"Because the dataset is 600 records, I kept the architecture simple: build-time CSV validation, pure TypeScript search and CSV libraries, and a thin React layer on top."*
-  - *"Everything is backed by 64 Vitest unit and UI integration tests—plus real headless Chrome checks across six viewports, which actually caught a tablet column-clipping bug and a stale export label before deployment."*
+  - *"Everything is backed by 65 Vitest unit and UI integration tests—plus real headless Chrome checks across six viewports, which actually caught a tablet column-clipping bug and a stale export label before deployment."*
 - **What Not to Claim:** Do not claim 100% line coverage if a coverage report wasn't generated, or end-to-end Playwright CI workflows if none were configured.
 
 ---
 
-## 12. AI Usage, Real AI Mistake & Developer Review (`6:25–6:45`, ~20s)
-- **On Screen:** Open `docs/AI_DEVELOPMENT_PROCESS.md` or `ai-chats/05-phase-4-browser-qa.md` on GitHub.
-- **Talking Points:**
-  - Developed through strict phase gates (`Phases 0–6`)—dataset audit first, then data pipeline, domain logic, UI, browser QA, and deployment.
-  - **Genuine example of something the AI got wrong & how I caught it:** In Phase 3, the AI set the desktop table breakpoint to `md:` (`768px`) and left `"Exported (6)"` active on the disabled `Export CSV` button for 2.4 seconds even after filters reduced results to `0`. Automated jsdom tests missed both issues—real headless Chrome screenshots in Phase 4 (`03-tablet-768x1024.png` and `07-desktop-zero-result-conflict.png`) exposed the clipped `Paid-up Capital` column and stale `"Exported (6)"` text, so I directed fixes and added a regression test.
-  - (Secondary example from Phase 2: AI initially wrote a test assuming `5` matches for `Devgiri Chemicals Private Limited`, when the search engine rightly surfaced `6` because `Lotusfield Chemicals (India) Limited` matched on `old_name: "Devgiri Chemicals Limited"`.)
-- **Natural Example Sentences:**
-  - *"I used AI in gated phases, and didn't trust passing unit tests alone. In Phase 4, inspecting real Chrome screenshots at 768px caught that the table clipped Paid-up Capital, and another screenshot showed the Export button still saying 'Exported (6)' when zero results were visible—so we fixed both and added regression tests."*
-- **What Not to Claim:** Do not claim AI worked autonomously without review or invent assessment scores.
+## 12. AI Steering, Real AI Mistake & Verification (`6:25–6:45`, ~20s)
+- **On Screen:** Open `docs/AI_STEERING_EVIDENCE.md` or `ai-chats/05-phase-4-browser-qa.md` on GitHub.
+- **Cue Bullets (speak naturally, not from a script):**
+  - **How I directed AI:** Gave dataset invariants and strict boundaries upfront; kept AI from inventing LLPINs or deduplicating shared names.
+  - **Why phase gates:** Split work into Reconnaissance -> Data Pipeline -> Search Engine -> UI -> Browser QA -> Deployment so bugs got caught at each layer before UI/hosting.
+  - **Challenging output:** Refused to treat `vite build` or passing `jsdom` unit tests as proof of a finished product—demanded real Chrome screenshots and live URL checks.
+  - **Genuine AI mistake & fix:** In Phase 3, AI put the desktop table at `md:` (`768px`) and left `"Exported (6)"` visible on the disabled button when results dropped to `0`.
+  - **How I discovered & verified it:** Real Chrome screenshots in Phase 4 (`03-tablet-768x1024.png`, `07-desktop-zero-result-conflict.png`) exposed both; shifted the table to `xl:` with 2-col tablet cards, cleared export state on result changes, added a regression test (`65/65` pass), and re-verified in Chrome.
+  - **Key takeaway:** AI accelerates implementation, but architecture constraints, dataset checks, and real-browser verification must stay human-driven.
+- **What Not to Claim:** Do not claim you hand-wrote every line of code, that AI worked unsupervised, or any predicted assessment score.
 
 ---
 
