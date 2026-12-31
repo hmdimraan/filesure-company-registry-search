@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+
+  --color-canvas: #faf9f6;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f3f2ee;
+  --color-navy-950: #091426;
+  --color-navy-900: #0f1e36;
+  --color-navy-700: #293b57;
+  --color-ink-secondary: #3f4e63;
+  --color-ink-muted: #556377;
+  --color-border-subtle: #e5e3dc;
+  --color-border-strong: #cfccc2;
+  --color-emerald-brand: #047857;
+  --color-emerald-hover: #065f46;
+  --color-emerald-soft: #ecfdf5;
+}
+
+:root {
+  color-scheme: light;
+  --fs-radius-card: 0.75rem;
+  --fs-radius-control: 0.5rem;
+  --fs-shadow-subtle: 0 1px 2px 0 rgb(15 30 54 / 0.04);
+  --fs-shadow-elevated: 0 6px 20px -4px rgb(15 30 54 / 0.08);
+  --fs-focus-ring: 0 0 0 2px #faf9f6, 0 0 0 4px #047857;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-canvas);
+  color: var(--color-navy-900);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:where(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid #047857;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Production build & test artifacts
+dist/
+dist-ssr/
+coverage/
+
+# Hosting & deployment state
+.vercel/
+
+# Environment & credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Temporary QA artifacts, browser profiles & logs
+qa-screenshots/
+qa-downloads/
+chrome-qa-profile/
+*.log
+npm-debug.log*
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+*.local
+.vscode/*
+!.vscode/extensions.json
+
+.vercel
