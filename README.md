@@ -4,7 +4,7 @@ A fast, accessible, responsive Indian corporate registry search application buil
 
 **Live Production URL:** https://filesure-company-search-jade.vercel.app  
 **Hosting Platform:** Vercel (Vite static production deployment)  
-**GitHub Repository:** Pending public push (`filesure-company-registry-search`)
+**GitHub Repository:** https://github.com/hmdimraan/filesure-company-registry-search
 
 ---
 
