@@ -109,7 +109,11 @@ All automated suites pass (`6` test files, `64` tests):
 ```text
 filesure-company-search/
 ├── companies.csv                  # Canonical supplied dataset (untouched)
-├── docs/screenshots/              # Selected genuine Chrome QA screenshots
+├── ai-chats/                      # Genuine Antigravity session exports & index
+├── docs/
+│   ├── AI_DEVELOPMENT_PROCESS.md  # Phase-gated AI engineering workflow
+│   ├── DEMO_VIDEO_PLAN.md         # 7-minute interview walkthrough guide
+│   └── screenshots/               # Selected genuine Chrome QA screenshots
 ├── scripts/prepare-data.mjs       # Build-time CSV validation & JSON generator
 ├── vercel.json                    # Vercel SPA rewrite & Vite build settings
 └── src/
@@ -129,6 +133,14 @@ filesure-company-search/
     ├── components/                # Modular UI components
     └── __tests__/                 # Unit & integration test suites
 ```
+
+---
+
+## AI Development Evidence & Demo Preparation
+
+- **AI Development Process:** [docs/AI_DEVELOPMENT_PROCESS.md](docs/AI_DEVELOPMENT_PROCESS.md)
+- **Genuine AI Conversation Transcripts:** [ai-chats/INDEX.md](ai-chats/INDEX.md) (verbatim exports from Antigravity session `a3d63804-3839-4817-90a2-5eda951ba244`; external share links pending manual generation in Antigravity UI)
+- **Demo Video Walkthrough Guide:** [docs/DEMO_VIDEO_PLAN.md](docs/DEMO_VIDEO_PLAN.md) (7-minute recording guide; video recording/upload pending)
 
 ---
 
